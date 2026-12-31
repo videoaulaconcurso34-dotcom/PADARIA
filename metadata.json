@@ -1,0 +1,6 @@
+{
+  "name": "Fornalha PDV — Gestão de Padaria",
+  "description": "Sistema de frente de caixa para padarias com leitor de código de barras, cálculo rápido de troco, controle de estoque em tempo real e relatórios de vendas diárias.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream: #F5EFEB;
+  --color-cream-soft: #FAF8F5;
+  --color-cream-muted: #EDE8E4;
+  --color-espresso: #1C1512;
+  --color-rail: #181310;
+  --color-rail-border: #28211D;
+  --color-rail-line: #3D322B;
+  --color-rail-muted: #A99E97;
+  --color-oven: #D9480F;
+  --color-oven-dark: #A63608;
+  --color-oven-soft: #FFE8CC;
+  --color-oven-tint: #FFF4E6;
+
+  /* Harmonize secondary views & modals to Variation 1 palette */
+  --color-slate-50: #FAF8F5;
+  --color-slate-100: #EDE8E4;
+  --color-slate-200: #DDD6CE;
+  --color-slate-300: #C6BCB3;
+  --color-slate-400: #9C948E;
+  --color-slate-500: #6F655F;
+  --color-slate-600: #544A44;
+  --color-slate-700: #3D322B;
+  --color-slate-800: #28211D;
+  --color-slate-900: #1C1512;
+  --color-slate-950: #181310;
+
+  --color-amber-50: #FFF4E6;
+  --color-amber-100: #FFE8CC;
+  --color-amber-200: #FFD0A0;
+  --color-amber-300: #FFB370;
+  --color-amber-400: #F7823B;
+  --color-amber-500: #E8590C;
+  --color-amber-600: #D9480F;
+  --color-amber-700: #D9480F;
+  --color-amber-800: #A63608;
+  --color-amber-900: #7D2705;
+  --color-amber-950: #4A1703;
+}
+
+:root {
+  --bg: #F5EFEB;
+  --surface: #FFFFFF;
+  --ink: #1C1512;
+  --ink-faint: rgba(28, 21, 18, 0.12);
+  --ink-muted: rgba(28, 21, 18, 0.6);
+  --accent: #D9480F;
+  --accent-soft: #FFE8CC;
+  --accent-dark: #A63608;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  body.printing-label * {
+    visibility: hidden !important;
+  }
+  body.printing-label .thermal-label-print,
+  body.printing-label .thermal-label-print * {
+    visibility: visible !important;
+  }
+  body.printing-label .thermal-label-print {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 72mm !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+  body.printing-qr-batch * {
+    visibility: hidden !important;
+  }
+  body.printing-qr-batch .thermal-qr-batch-root,
+  body.printing-qr-batch .thermal-qr-batch-root * {
+    visibility: visible !important;
+  }
+  body.printing-qr-batch .thermal-qr-batch-root {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 72mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  body.printing-qr-batch .thermal-qr-card {
+    width: 72mm !important;
+    margin: 0 !important;
+    padding: 5mm 4mm !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  body.printing-qr-batch .thermal-qr-card:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  body.printing-barcode-sheet * {
+    visibility: hidden !important;
+  }
+  body.printing-barcode-sheet .barcode-sheet-print-root,
+  body.printing-barcode-sheet .barcode-sheet-print-root * {
+    visibility: visible !important;
+  }
+  body.printing-barcode-sheet .barcode-sheet-print-root {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8mm !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  body.printing-barcode-sheet .barcode-sheet-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-color: #1c1512 !important;
+  }
+}
